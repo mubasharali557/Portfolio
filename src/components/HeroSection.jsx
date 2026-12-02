@@ -24,22 +24,22 @@ const heroContainerVariants = {
 };
 
 const heroItemVariants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 const iconVariants = {
-  hidden: { opacity: 0, y: 16, scale: 0.85 },
+  hidden: { opacity: 0, y: 14, scale: 0.85 },
   visible: (i) => ({
     opacity: 1,
     y: 0,
     scale: 1,
     transition: {
-      delay: 0.32 + i * 0.07,
+      delay: 0.28 + i * 0.07,
       duration: 0.45,
       type: "spring",
       stiffness: 260,
@@ -58,9 +58,9 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, 40]);
 
-  // Subtle 3D perspective tilt on pointer move over portrait frame
+  // Subtle 3D perspective tilt on mouse pointer move over portrait frame
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), {
@@ -91,6 +91,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
   }, []);
 
   const handleFrameMove = (e) => {
+    if (e.pointerType !== "mouse") return;
     const el = frameRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -107,7 +108,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
     <section
       ref={heroRef}
       id="home"
-      className="relative min-h-screen flex items-center pt-32 sm:pt-36 pb-20 md:pb-24 px-5 sm:px-8 lg:px-16 overflow-hidden"
+      className="relative min-h-[100svh] flex items-center pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 md:pb-24 px-4 sm:px-8 lg:px-16 overflow-hidden"
     >
       {/* Preserved subtle hero image atmosphere beneath dark obsidian veil */}
       <div
@@ -122,26 +123,26 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
         className="absolute inset-0 bg-grid-slate [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_40%,transparent_100%)] pointer-events-none"
       />
 
-      {/* Slowly drifting ambient aurora spotlights */}
+      {/* Slowly drifting ambient aurora spotlights (lighter blur on mobile) */}
       <motion.div
         aria-hidden="true"
         animate={{
-          x: [0, 35, -20, 0],
-          y: [0, -24, 18, 0],
-          scale: [1, 1.08, 0.96, 1],
+          x: [0, 28, -16, 0],
+          y: [0, -20, 14, 0],
+          scale: [1, 1.07, 0.96, 1],
         }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-32 left-1/4 h-[460px] w-[460px] rounded-full bg-cyan-500/15 blur-[130px] pointer-events-none"
+        className="absolute -top-24 left-1/4 h-64 w-64 sm:h-[460px] sm:w-[460px] rounded-full bg-cyan-500/15 blur-[90px] sm:blur-[130px] pointer-events-none"
       />
       <motion.div
         aria-hidden="true"
         animate={{
-          x: [0, -32, 24, 0],
-          y: [0, 22, -26, 0],
+          x: [0, -26, 20, 0],
+          y: [0, 18, -22, 0],
           scale: [1, 0.95, 1.07, 1],
         }}
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-0 right-1/4 h-[420px] w-[420px] rounded-full bg-indigo-600/15 blur-[140px] pointer-events-none"
+        className="absolute bottom-0 right-1/4 h-60 w-60 sm:h-[420px] sm:w-[420px] rounded-full bg-indigo-600/15 blur-[95px] sm:blur-[140px] pointer-events-none"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 lg:gap-10 items-center">
@@ -150,12 +151,12 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
           variants={heroContainerVariants}
           initial="hidden"
           animate="visible"
-          className="lg:col-span-7 space-y-5 text-center lg:text-left"
+          className="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left"
         >
           {/* Status Greeting Pill */}
           <motion.div
             variants={heroItemVariants}
-            className="inline-flex items-center gap-2.5 rounded-full border border-cyan-400/25 bg-cyan-400/[0.08] px-4 py-1.5 backdrop-blur-xl shadow-[0_0_25px_-5px_rgba(34,211,238,0.25)]"
+            className="inline-flex items-center gap-2 sm:gap-2.5 rounded-full border border-cyan-400/25 bg-cyan-400/[0.08] px-3.5 sm:px-4 py-1.5 backdrop-blur-xl shadow-[0_0_25px_-5px_rgba(34,211,238,0.25)]"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
@@ -169,7 +170,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
           {/* Monumental Display Name */}
           <motion.h1
             variants={heroItemVariants}
-            className="font-display text-4xl sm:text-5xl xl:text-7xl font-bold tracking-tight leading-[1.05]"
+            className="font-display text-[2.15rem] sm:text-5xl xl:text-7xl font-bold tracking-tight leading-[1.06]"
           >
             <span className="bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
               Mubashar{" "}
@@ -184,9 +185,11 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
             variants={heroItemVariants}
             className="flex items-center justify-center lg:justify-start"
           >
-            <h3 className="inline-flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2 backdrop-blur-md text-lg sm:text-2xl font-medium text-slate-200 min-h-[3rem]">
-              <span className="font-mono text-cyan-400 text-base sm:text-lg">&gt;_</span>
-              <span>
+            <h3 className="inline-flex items-center gap-2 sm:gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 sm:px-4 py-2 backdrop-blur-md text-[15px] sm:text-xl md:text-2xl font-medium text-slate-200 min-h-[2.75rem] sm:min-h-[3rem] max-w-full whitespace-nowrap overflow-hidden">
+              <span className="font-mono text-cyan-400 text-sm sm:text-lg shrink-0">
+                &gt;_
+              </span>
+              <span className="truncate">
                 I&apos;m a{" "}
                 <span
                   ref={typedEl}
@@ -199,7 +202,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
           {/* Professional Dual-Discipline Introduction */}
           <motion.p
             variants={heroItemVariants}
-            className="text-slate-300/90 leading-relaxed text-base sm:text-[17px] max-w-2xl mx-auto lg:mx-0"
+            className="text-slate-300/90 leading-relaxed text-[15px] sm:text-[17px] max-w-2xl mx-auto lg:mx-0"
           >
             I&apos;m a Software Engineer and Game Developer with a year of
             experience building scalable Full Stack web applications alongside
@@ -211,7 +214,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
           {/* Dual Discipline Highlight Chips */}
           <motion.div
             variants={heroItemVariants}
-            className="grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto lg:mx-0"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 max-w-2xl mx-auto lg:mx-0"
           >
             <div className="flex items-center gap-3 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.05] px-3.5 py-2.5 backdrop-blur-md text-left">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-cyan-400/15 border border-cyan-400/30 text-cyan-300">
@@ -242,7 +245,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
             </div>
           </motion.div>
 
-          {/* Glass Social Dock */}
+          {/* Glass Social Dock (44x44px touch targets) */}
           <div className="flex items-center justify-center lg:justify-start gap-3 pt-1">
             {socials.map((item, i) => {
               const Icon = item.icon;
@@ -268,10 +271,10 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
             })}
           </div>
 
-          {/* Primary & Secondary VIP CTA Buttons */}
+          {/* Primary & Secondary VIP CTA Buttons (Full-width thumb-friendly on mobile) */}
           <motion.div
             variants={heroItemVariants}
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1"
           >
             <motion.a
               href="#about"
@@ -281,7 +284,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
               }}
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="btn-sheen group inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_12px_32px_-8px_rgba(34,211,238,0.55)] hover:shadow-[0_16px_40px_-6px_rgba(34,211,238,0.75)] transition-shadow border border-white/15"
+              className="btn-sheen group w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_12px_32px_-8px_rgba(34,211,238,0.55)] hover:shadow-[0_16px_40px_-6px_rgba(34,211,238,0.75)] transition-shadow border border-white/15"
             >
               More About Me
               <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
@@ -292,7 +295,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
               onClick={onDownloadCV}
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="group inline-flex items-center gap-2.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-7 py-3.5 text-sm sm:text-base font-semibold text-slate-100 backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:bg-white/[0.09] hover:border-cyan-400/45 transition-all"
+              className="group w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-7 py-3.5 text-sm sm:text-base font-semibold text-slate-100 backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:bg-white/[0.09] hover:border-cyan-400/45 transition-all"
             >
               <FaDownload className="text-cyan-300 text-sm transition-transform duration-300 group-hover:translate-y-0.5" />
               Download CV
@@ -303,10 +306,10 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
         {/* Right Column: Levitating 3D Architectural Glass Portrait Showcase */}
         <motion.div
           style={{ y: portraitParallaxY }}
-          initial={{ opacity: 0, scale: 0.9, y: 24 }}
+          initial={{ opacity: 0, scale: 0.92, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5 flex justify-center"
+          transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 flex justify-center mt-2 lg:mt-0"
         >
           <motion.div
             animate={{ y: [0, -8, 0] }}
@@ -322,27 +325,27 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
               {/* Breathing outer ambient halo */}
               <motion.div
                 aria-hidden="true"
-                animate={{ opacity: [0.55, 0.9, 0.55], scale: [0.98, 1.03, 0.98] }}
+                animate={{ opacity: [0.5, 0.85, 0.5], scale: [0.98, 1.03, 0.98] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -inset-6 rounded-[2.75rem] bg-gradient-to-tr from-cyan-500/25 via-sky-500/10 to-indigo-500/25 blur-3xl pointer-events-none"
+                className="absolute -inset-4 sm:-inset-6 rounded-[2.5rem] sm:rounded-[2.75rem] bg-gradient-to-tr from-cyan-500/25 via-sky-500/10 to-indigo-500/25 blur-2xl sm:blur-3xl pointer-events-none"
               />
 
               <motion.div
                 style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-                className="relative w-72 h-80 sm:w-80 sm:h-[360px] lg:w-[390px] lg:h-[430px] rounded-[2rem] p-2.5 border border-white/[0.12] bg-white/[0.03] backdrop-blur-2xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.14)]"
+                className="relative w-[min(84vw,300px)] aspect-[4/4.4] sm:aspect-auto sm:w-80 sm:h-[360px] lg:w-[390px] lg:h-[430px] rounded-[1.75rem] sm:rounded-[2rem] p-2 sm:p-2.5 border border-white/[0.12] bg-white/[0.03] backdrop-blur-2xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.14)]"
               >
                 {/* Architectural corner reticles */}
-                <span className="pointer-events-none absolute -top-1.5 -left-1.5 h-5 w-5 rounded-tl-xl border-t-2 border-l-2 border-cyan-400/70" />
-                <span className="pointer-events-none absolute -top-1.5 -right-1.5 h-5 w-5 rounded-tr-xl border-t-2 border-r-2 border-indigo-400/70" />
-                <span className="pointer-events-none absolute -bottom-1.5 -left-1.5 h-5 w-5 rounded-bl-xl border-b-2 border-l-2 border-indigo-400/70" />
-                <span className="pointer-events-none absolute -bottom-1.5 -right-1.5 h-5 w-5 rounded-br-xl border-b-2 border-r-2 border-cyan-400/70" />
+                <span className="pointer-events-none absolute -top-1.5 -left-1.5 h-4 w-4 sm:h-5 sm:w-5 rounded-tl-xl border-t-2 border-l-2 border-cyan-400/70" />
+                <span className="pointer-events-none absolute -top-1.5 -right-1.5 h-4 w-4 sm:h-5 sm:w-5 rounded-tr-xl border-t-2 border-r-2 border-indigo-400/70" />
+                <span className="pointer-events-none absolute -bottom-1.5 -left-1.5 h-4 w-4 sm:h-5 sm:w-5 rounded-bl-xl border-b-2 border-l-2 border-indigo-400/70" />
+                <span className="pointer-events-none absolute -bottom-1.5 -right-1.5 h-4 w-4 sm:h-5 sm:w-5 rounded-br-xl border-b-2 border-r-2 border-cyan-400/70" />
 
-                <div className="relative h-full w-full overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[#070b15]">
+                <div className="relative h-full w-full overflow-hidden rounded-[1.35rem] sm:rounded-[1.5rem] border border-white/[0.08] bg-[#070b15]">
                   <Image
                     src="/Mubashar.jpg"
                     alt="Mubashar Ali - Software Engineer and Game Developer"
                     fill
-                    sizes="(max-width: 640px) 288px, (max-width: 1024px) 320px, 390px"
+                    sizes="(max-width: 640px) 84vw, (max-width: 1024px) 320px, 390px"
                     className="object-cover object-top"
                     priority
                   />
@@ -351,26 +354,26 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03050a]/90 via-transparent to-cyan-500/[0.05]" />
 
                   {/* Floating frosted identity bar */}
-                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-3.5 sm:left-3.5 sm:right-3.5 rounded-xl border border-white/[0.14] bg-[#060a14]/82 px-3.5 py-2.5 backdrop-blur-xl shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <p className="font-display text-sm sm:text-[15px] font-bold text-white leading-tight tracking-tight">
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3.5 sm:left-3.5 sm:right-3.5 rounded-xl border border-white/[0.14] bg-[#060a14]/85 px-3 sm:px-3.5 py-2 sm:py-2.5 backdrop-blur-xl shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
+                    <div className="flex items-center justify-between gap-2 mb-1 sm:mb-1.5">
+                      <p className="font-display text-xs sm:text-[15px] font-bold text-white leading-tight tracking-tight">
                         Mubashar Ali
                       </p>
                       <motion.span
                         animate={{ rotate: [0, 6, -6, 0] }}
                         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                        className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-cyan-400/15 border border-cyan-400/30 font-mono text-[11px] font-semibold text-cyan-300"
+                        className="grid h-6 w-6 sm:h-7 sm:w-7 shrink-0 place-items-center rounded-lg bg-cyan-400/15 border border-cyan-400/30 font-mono text-[10px] sm:text-[11px] font-semibold text-cyan-300"
                       >
                         &lt;/&gt;
                       </motion.span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-medium text-cyan-200">
+                    <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+                      <span className="inline-flex items-center gap-1 sm:gap-1.5 rounded-md border border-cyan-400/30 bg-cyan-400/10 px-1.5 sm:px-2 py-0.5 font-mono text-[9.5px] sm:text-[11px] font-medium text-cyan-200">
                         <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee]" />
                         Software Engineer
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-md border border-indigo-400/35 bg-indigo-500/15 px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-medium text-indigo-200">
-                        <FaGamepad className="text-[10px] text-indigo-300" />
+                      <span className="inline-flex items-center gap-1 sm:gap-1.5 rounded-md border border-indigo-400/35 bg-indigo-500/15 px-1.5 sm:px-2 py-0.5 font-mono text-[9.5px] sm:text-[11px] font-medium text-indigo-200">
+                        <FaGamepad className="text-[9.5px] sm:text-[10px] text-indigo-300" />
                         Game Developer
                       </span>
                     </div>

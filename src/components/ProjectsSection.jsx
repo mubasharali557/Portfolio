@@ -14,13 +14,13 @@ import SectionHeading from "./SectionHeading";
 import SpotlightCard from "./SpotlightCard";
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 28, scale: 0.97 },
+  hidden: { opacity: 0, y: 24, scale: 0.97 },
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
     scale: 1,
     transition: {
-      delay: (i % 3) * 0.08,
+      delay: (i % 3) * 0.07,
       duration: 0.5,
       ease: [0.22, 1, 0.36, 1],
     },
@@ -48,7 +48,7 @@ function ShowcaseCard({ item, index, isFeatured, isGame, immediate }) {
       initial="hidden"
       animate={immediate ? "visible" : undefined}
       whileInView={immediate ? undefined : "visible"}
-      viewport={immediate ? undefined : { once: true, amount: 0.12 }}
+      viewport={immediate ? undefined : { once: true, amount: 0.1 }}
       custom={index}
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 300, damping: 24 }}
@@ -66,19 +66,19 @@ function ShowcaseCard({ item, index, isFeatured, isGame, immediate }) {
           }`}
         >
           {/* Browser-framed screenshot preview */}
-          <div className={`p-3 pb-0 ${isFeatured ? "lg:col-span-7 lg:p-3" : ""}`}>
+          <div className={`p-2.5 sm:p-3 pb-0 ${isFeatured ? "lg:col-span-7 lg:p-3" : ""}`}>
             <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#04070f]">
               {/* Minimalist browser chrome bar */}
-              <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/[0.06] bg-white/[0.02]">
-                <div className="flex items-center gap-1.5">
+              <div className="flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2 border-b border-white/[0.06] bg-white/[0.02]">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <span className="h-2 w-2 rounded-full bg-white/20 group-hover/spot:bg-rose-400/70 transition-colors" />
                   <span className="h-2 w-2 rounded-full bg-white/20 group-hover/spot:bg-amber-400/70 transition-colors" />
                   <span className="h-2 w-2 rounded-full bg-white/20 group-hover/spot:bg-emerald-400/70 transition-colors" />
                 </div>
-                <span className="font-mono text-[11px] text-slate-400 truncate max-w-[70%]">
+                <span className="font-mono text-[10.5px] sm:text-[11px] text-slate-400 truncate max-w-[56%] sm:max-w-[70%]">
                   {host}
                 </span>
-                <span className="font-mono text-[10px] text-cyan-400/80">
+                <span className="font-mono text-[10px] text-cyan-400/80 shrink-0">
                   {indexLabel}
                 </span>
               </div>
@@ -86,7 +86,7 @@ function ShowcaseCard({ item, index, isFeatured, isGame, immediate }) {
               {/* Image viewport */}
               <div
                 className={`relative overflow-hidden ${
-                  isFeatured ? "aspect-[16/9] lg:aspect-[16/8.6]" : "aspect-[16/9]"
+                  isFeatured ? "aspect-[16/9.5] sm:aspect-[16/9] lg:aspect-[16/8.6]" : "aspect-[16/9.5] sm:aspect-[16/9]"
                 }`}
               >
                 <Image
@@ -104,15 +104,15 @@ function ShowcaseCard({ item, index, isFeatured, isGame, immediate }) {
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04070f]/90 via-[#04070f]/15 to-transparent opacity-55 group-hover/spot:opacity-85 transition-opacity duration-300" />
 
-                {/* Hover floating action pill */}
+                {/* Clickable preview link + desktop hover pill */}
                 <a
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${hoverCta} - ${item.title}`}
-                  className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/spot:opacity-100 transition-opacity duration-300"
+                  className="absolute inset-0 flex items-center justify-center md:opacity-0 md:group-hover/spot:opacity-100 transition-opacity duration-300"
                 >
-                  <span className="flex items-center gap-2 rounded-full border border-cyan-300/40 bg-[#050a14]/85 backdrop-blur-xl px-5 py-2.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,0,0,0.6)] translate-y-3 group-hover/spot:translate-y-0 transition-transform duration-300 hover:bg-cyan-500 hover:border-cyan-400">
+                  <span className="hidden md:flex items-center gap-2 rounded-full border border-cyan-300/40 bg-[#050a14]/85 backdrop-blur-xl px-5 py-2.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(0,0,0,0.6)] translate-y-3 group-hover/spot:translate-y-0 transition-transform duration-300 hover:bg-cyan-500 hover:border-cyan-400">
                     {hoverCta}
                     {isGame ? (
                       <FaPlay size={10} />
@@ -127,13 +127,13 @@ function ShowcaseCard({ item, index, isFeatured, isGame, immediate }) {
 
           {/* Card Details */}
           <div
-            className={`p-6 flex flex-col justify-between flex-1 ${
+            className={`p-4 sm:p-6 flex flex-col justify-between flex-1 ${
               isFeatured ? "lg:col-span-5 lg:py-8 lg:pr-8 lg:pl-2" : ""
             }`}
           >
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2.5">
-                <span className="font-mono text-xs font-medium text-cyan-300/80">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="font-mono text-[11px] sm:text-xs font-medium text-cyan-300/85">
                   {categoryLabel} // {indexLabel}
                 </span>
                 {isGame && (
@@ -145,28 +145,28 @@ function ShowcaseCard({ item, index, isFeatured, isGame, immediate }) {
               </div>
 
               <h3
-                className={`font-display font-bold text-white mb-2.5 group-hover/spot:text-cyan-200 transition-colors ${
-                  isFeatured ? "text-2xl lg:text-3xl" : "text-xl"
+                className={`font-display font-bold text-white mb-2 group-hover/spot:text-cyan-200 transition-colors ${
+                  isFeatured ? "text-xl sm:text-2xl lg:text-3xl" : "text-lg sm:text-xl"
                 }`}
               >
                 {item.title}
               </h3>
 
               <p
-                className={`text-slate-400 leading-relaxed mb-6 ${
-                  isFeatured ? "text-base" : "text-sm line-clamp-3"
+                className={`text-slate-400 leading-relaxed mb-5 ${
+                  isFeatured ? "text-sm sm:text-base" : "text-sm line-clamp-3"
                 }`}
               >
                 {item.desc}
               </p>
             </div>
 
-            <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
+            <div className="pt-3.5 border-t border-white/[0.06] flex items-center justify-between gap-3">
               <a
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 min-h-[40px] py-1.5 text-sm font-semibold text-cyan-300 hover:text-white active:text-cyan-200 transition-colors"
               >
                 <span>{footerCta}</span>
                 <FaExternalLinkAlt
@@ -180,7 +180,7 @@ function ShowcaseCard({ item, index, isFeatured, isGame, immediate }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Open ${item.title}`}
-                className="grid h-8 w-8 place-items-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 group-hover/spot:border-cyan-400/40 group-hover/spot:text-cyan-300 transition-all"
+                className="grid h-10 w-10 sm:h-9 sm:w-9 place-items-center rounded-xl border border-white/[0.1] bg-white/[0.04] text-slate-300 group-hover/spot:border-cyan-400/40 group-hover/spot:text-cyan-300 active:scale-95 transition-all"
               >
                 <FaArrowRight className="text-xs -rotate-45 group-hover/spot:rotate-0 transition-transform duration-300" />
               </a>
@@ -212,14 +212,14 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative px-5 sm:px-8 lg:px-16 py-24 md:py-28 border-t border-white/[0.06] overflow-hidden"
+      className="relative px-4 sm:px-8 lg:px-16 py-16 sm:py-20 md:py-28 border-t border-white/[0.06] overflow-hidden"
     >
       {/* Ambient background glow */}
       <motion.div
         aria-hidden="true"
         animate={{ opacity: [0.45, 0.85, 0.45], y: [0, -24, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-1/3 right-0 w-[420px] h-[420px] bg-cyan-500/[0.07] blur-[140px] rounded-full"
+        className="pointer-events-none absolute top-1/3 right-0 w-64 h-64 sm:w-[420px] sm:h-[420px] bg-cyan-500/[0.07] blur-[95px] sm:blur-[140px] rounded-full"
       />
 
       <div className="relative max-w-7xl mx-auto">
@@ -230,18 +230,18 @@ export default function ProjectsSection() {
           highlight={activeTab === "games" ? "Games" : "Projects"}
         />
 
-        {/* Category Switcher Tabs */}
+        {/* Category Switcher Tabs (full-width balanced grid on mobile) */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="flex justify-center mb-12"
+          className="flex justify-center mb-9 sm:mb-12"
         >
           <div
             role="tablist"
             aria-label="Portfolio categories"
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-white/[0.1] bg-[#070b15]/80 p-1.5 backdrop-blur-xl shadow-[0_14px_35px_-10px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.08)]"
+            className="w-full max-w-xs sm:w-auto sm:max-w-none grid grid-cols-2 sm:inline-flex items-center gap-1.5 rounded-2xl border border-white/[0.1] bg-[#070b15]/85 p-1.5 backdrop-blur-xl shadow-[0_14px_35px_-10px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.08)]"
           >
             {tabs.map(({ id, label, count, Icon }) => {
               const isActive = activeTab === id;
@@ -252,7 +252,7 @@ export default function ProjectsSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => handleTabChange(id)}
-                  className={`relative flex items-center gap-2.5 rounded-xl px-5 sm:px-6 py-2.5 text-sm font-semibold transition-colors duration-300 cursor-pointer ${
+                  className={`relative flex items-center justify-center gap-2 sm:gap-2.5 rounded-xl min-h-[44px] px-4 sm:px-6 py-2.5 text-sm font-semibold transition-colors duration-300 cursor-pointer ${
                     isActive
                       ? "text-white"
                       : "text-slate-400 hover:text-slate-100"
@@ -269,7 +269,7 @@ export default function ProjectsSection() {
                       className="absolute inset-0 z-0 rounded-xl bg-gradient-to-r from-cyan-500/90 to-indigo-600/90 shadow-[0_6px_22px_-4px_rgba(34,211,238,0.5)]"
                     />
                   )}
-                  <Icon className="relative z-10 text-sm" />
+                  <Icon className="relative z-10 text-sm shrink-0" />
                   <span className="relative z-10">{label}</span>
                   <span
                     className={`relative z-10 rounded-full px-2 py-0.5 font-mono text-[11px] transition-colors ${
@@ -290,13 +290,13 @@ export default function ProjectsSection() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             role="tabpanel"
             aria-label={activeTab === "games" ? "Games" : "Projects"}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"
           >
             {items.map((item, i) => (
               <ShowcaseCard

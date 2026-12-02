@@ -8,8 +8,9 @@ import {
 } from "framer-motion";
 
 /**
- * Compact floating circular scroll progress gauge anchored on the right edge.
- * Uses Framer Motion spring smoothing, subtle orbital accent, and tabular percentage readout.
+ * Compact floating circular scroll progress gauge.
+ * Anchored cleanly in the bottom-right margin on mobile so it never obscures text,
+ * and centered vertically on the right edge on tablet/desktop viewports.
  */
 export default function ScrollProgressIndicator() {
   const [percent, setPercent] = useState(0);
@@ -29,23 +30,23 @@ export default function ScrollProgressIndicator() {
 
   return (
     <motion.aside
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
       aria-label={`Page scroll progress: ${percent}%`}
-      className="pointer-events-none fixed right-2.5 sm:right-5 top-1/2 -translate-y-1/2 z-40"
+      className="pointer-events-none fixed bottom-3.5 right-3.5 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:right-4 lg:right-5 z-40"
     >
       <motion.div
         animate={{ scale: percent === 100 ? [1, 1.08, 1] : 1 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="relative grid h-11 w-11 sm:h-14 sm:w-14 place-items-center rounded-full border border-white/[0.12] bg-[#060a14]/80 backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.1)]"
+        className="relative grid h-11 w-11 md:h-12 md:w-12 lg:h-14 lg:w-14 place-items-center rounded-full border border-white/[0.14] bg-[#060a14]/85 backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.1)]"
       >
         {/* Ultra-slow rotating micro orbital ring */}
         <motion.div
           aria-hidden="true"
           animate={{ rotate: 360 }}
           transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
-          className="absolute -inset-1 rounded-full border border-dashed border-cyan-400/20"
+          className="hidden sm:block absolute -inset-1 rounded-full border border-dashed border-cyan-400/20"
         />
 
         {/* Soft outer cyan aura when actively scrolling */}
@@ -96,7 +97,7 @@ export default function ScrollProgressIndicator() {
         </svg>
 
         {/* Center percentage label */}
-        <span className="absolute font-mono text-[10px] sm:text-[11px] font-semibold tabular-nums tracking-tight text-slate-100">
+        <span className="absolute font-mono text-[10px] lg:text-[11px] font-semibold tabular-nums tracking-tight text-slate-100">
           {percent}
           <span className="text-cyan-300">%</span>
         </span>

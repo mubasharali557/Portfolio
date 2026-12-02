@@ -28,6 +28,12 @@ export const metadata = {
   description: "Personal portfolio built with Next.js and Tailwind CSS",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#03050a",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html

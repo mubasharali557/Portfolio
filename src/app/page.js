@@ -79,10 +79,10 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative font-sans bg-[#03050a] text-slate-100">
-        {/* Subtle atmospheric noise film over entire viewport */}
+        {/* Subtle atmospheric noise film over desktop viewports */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[1] bg-noise-film opacity-60"
+          className="pointer-events-none hidden md:block fixed inset-0 z-[1] bg-noise-film opacity-60"
         />
 
         <Navbar
