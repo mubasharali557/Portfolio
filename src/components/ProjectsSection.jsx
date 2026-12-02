@@ -93,6 +93,7 @@ function ShowcaseCard({ item, index, isFeatured, isGame, immediate }) {
                   src={item.img}
                   alt={item.title}
                   fill
+                  loading="lazy"
                   sizes={
                     isFeatured
                       ? "(max-width: 1024px) 100vw, 60vw"
@@ -214,12 +215,10 @@ export default function ProjectsSection() {
       id="projects"
       className="relative px-4 sm:px-8 lg:px-16 py-16 sm:py-20 md:py-28 border-t border-white/[0.06] overflow-hidden"
     >
-      {/* Ambient background glow */}
-      <motion.div
+      {/* Lightweight radial background glow */}
+      <div
         aria-hidden="true"
-        animate={{ opacity: [0.45, 0.85, 0.45], y: [0, -24, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-1/3 right-0 w-64 h-64 sm:w-[420px] sm:h-[420px] bg-cyan-500/[0.07] blur-[95px] sm:blur-[140px] rounded-full"
+        className="pointer-events-none absolute top-1/3 right-0 w-72 h-72 sm:w-[540px] sm:h-[540px] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.09)_0%,transparent_70%)]"
       />
 
       <div className="relative max-w-7xl mx-auto">

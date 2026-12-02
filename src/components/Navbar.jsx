@@ -51,8 +51,8 @@ export default function Navbar({ activeSection, scrolled, onNavClick }) {
           aria-label="Primary navigation"
           className={`mx-auto transition-all duration-500 ${
             scrolled || isOpen
-              ? "max-w-6xl rounded-2xl bg-[#070b15]/90 backdrop-blur-2xl border border-white/[0.1] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.08)] px-4 sm:px-5 py-2.5 sm:py-3"
-              : "max-w-7xl rounded-2xl bg-[#070b15]/40 backdrop-blur-md border border-white/[0.06] px-4 sm:px-6 py-2.5 sm:py-3.5"
+              ? "max-w-6xl rounded-2xl bg-[#070b15]/92 backdrop-blur-md border border-white/[0.1] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.08)] px-4 sm:px-5 py-2.5 sm:py-3"
+              : "max-w-7xl rounded-2xl bg-[#070b15]/45 backdrop-blur-md border border-white/[0.06] px-4 sm:px-6 py-2.5 sm:py-3.5"
           }`}
         >
           <div className="flex items-center justify-between gap-3 sm:gap-4">

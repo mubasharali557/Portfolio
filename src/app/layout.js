@@ -1,6 +1,6 @@
 import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import Footer from "./components/Footer/page";
+import Footer from "@/components/Footer";
 
 const jakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",

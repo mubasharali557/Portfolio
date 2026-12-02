@@ -9,8 +9,7 @@ import {
 
 /**
  * Compact floating circular scroll progress gauge.
- * Anchored cleanly in the bottom-right margin on mobile so it never obscures text,
- * and centered vertically on the right edge on tablet/desktop viewports.
+ * Anchored in the bottom-right margin on mobile and centered on the right edge on desktop.
  */
 export default function ScrollProgressIndicator() {
   const [percent, setPercent] = useState(0);
@@ -32,28 +31,19 @@ export default function ScrollProgressIndicator() {
     <motion.aside
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
       aria-label={`Page scroll progress: ${percent}%`}
       className="pointer-events-none fixed bottom-3.5 right-3.5 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:right-4 lg:right-5 z-40"
     >
       <motion.div
         animate={{ scale: percent === 100 ? [1, 1.08, 1] : 1 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        className="relative grid h-11 w-11 md:h-12 md:w-12 lg:h-14 lg:w-14 place-items-center rounded-full border border-white/[0.14] bg-[#060a14]/85 backdrop-blur-xl shadow-[0_12px_32px_-8px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.1)]"
+        transition={{ duration: 0.35, ease: "easeOut" }}
+        className="relative grid h-11 w-11 md:h-12 md:w-12 lg:h-14 lg:w-14 place-items-center rounded-full border border-white/[0.14] bg-[#060a14]/88 backdrop-blur-md shadow-[0_12px_32px_-8px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.1)]"
       >
-        {/* Ultra-slow rotating micro orbital ring */}
-        <motion.div
-          aria-hidden="true"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
-          className="hidden sm:block absolute -inset-1 rounded-full border border-dashed border-cyan-400/20"
-        />
-
-        {/* Soft outer cyan aura when actively scrolling */}
+        {/* Subtle static dashed outer bezel on desktop */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 rounded-full bg-cyan-400/15 blur-md transition-opacity duration-300"
-          style={{ opacity: percent > 0 ? 0.85 : 0.25 }}
+          className="hidden sm:block absolute -inset-1 rounded-full border border-dashed border-cyan-400/20"
         />
 
         <svg
@@ -91,7 +81,6 @@ export default function ScrollProgressIndicator() {
             style={{
               pathLength: smoothProgress,
               opacity: percent > 0 ? 1 : 0,
-              filter: "drop-shadow(0 0 6px rgba(34, 211, 238, 0.55))",
             }}
           />
         </svg>

@@ -98,12 +98,10 @@ export default function AboutSection() {
       id="about"
       className="relative px-4 sm:px-8 lg:px-16 py-16 sm:py-20 md:py-28 border-t border-white/[0.06] overflow-hidden"
     >
-      {/* Ambient top glow */}
-      <motion.div
+      {/* Lightweight radial ambient top glow (zero blur filter cost) */}
+      <div
         aria-hidden="true"
-        animate={{ opacity: [0.45, 0.85, 0.45], scale: [0.96, 1.05, 0.96] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-72 sm:w-[640px] h-48 sm:h-[280px] bg-indigo-500/10 blur-[90px] sm:blur-[130px] rounded-full"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-80 sm:w-[760px] h-56 sm:h-[340px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.12)_0%,transparent_70%)]"
       />
 
       <div className="relative max-w-7xl mx-auto">

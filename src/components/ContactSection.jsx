@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import emailjs from "@emailjs/browser";
 import {
   FaEnvelope,
   FaPhone,
@@ -35,6 +34,7 @@ export default function ContactSection() {
     setStatus(null);
 
     try {
+      const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.sendForm(
         "service_zss5kpd",
         "template_5rhzfxy",
@@ -59,11 +59,9 @@ export default function ContactSection() {
       id="contact"
       className="relative px-4 sm:px-8 lg:px-16 py-16 sm:py-20 md:py-28 border-t border-white/[0.06] overflow-hidden"
     >
-      <motion.div
+      <div
         aria-hidden="true"
-        animate={{ opacity: [0.45, 0.85, 0.45], scale: [0.95, 1.05, 0.95] }}
-        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-56 sm:w-[560px] sm:h-[420px] bg-cyan-500/[0.08] blur-[100px] sm:blur-[150px] rounded-full"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-64 sm:w-[680px] sm:h-[480px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.09)_0%,transparent_70%)]"
       />
 
       <div className="relative max-w-6xl mx-auto">

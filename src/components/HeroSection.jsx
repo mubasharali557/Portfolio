@@ -1,6 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
-import Typed from "typed.js";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -12,35 +11,94 @@ import {
 import { FaDownload, FaArrowRight, FaGamepad, FaLaptopCode } from "react-icons/fa";
 import { socials } from "@/data/portfolioData";
 
+const HERO_ROLES = [
+  "Software Engineer",
+  "Full Stack Developer",
+  "Game Developer",
+  "MERN Stack Developer",
+];
+
+function useTypewriter(words) {
+  const [text, setText] = useState(words[0]);
+
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    let wordIdx = 0;
+    let charIdx = words[0].length;
+    let deleting = true;
+    let timerId = null;
+
+    const tick = () => {
+      const current = words[wordIdx];
+
+      if (deleting) {
+        charIdx = Math.max(0, charIdx - 1);
+        setText(current.slice(0, charIdx));
+
+        if (charIdx === 0) {
+          deleting = false;
+          wordIdx = (wordIdx + 1) % words.length;
+          timerId = setTimeout(tick, 320);
+        } else {
+          timerId = setTimeout(tick, 40);
+        }
+      } else {
+        charIdx = Math.min(current.length, charIdx + 1);
+        setText(current.slice(0, charIdx));
+
+        if (charIdx === current.length) {
+          deleting = true;
+          timerId = setTimeout(tick, 1300);
+        } else {
+          timerId = setTimeout(tick, 65);
+        }
+      }
+    };
+
+    timerId = setTimeout(tick, 1400);
+    return () => {
+      if (timerId) clearTimeout(timerId);
+    };
+  }, [words]);
+
+  return text;
+}
+
 const heroContainerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.04,
+      staggerChildren: 0.07,
+      delayChildren: 0.03,
     },
   },
 };
 
 const heroItemVariants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 14 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 const iconVariants = {
-  hidden: { opacity: 0, y: 14, scale: 0.85 },
+  hidden: { opacity: 0, y: 12, scale: 0.88 },
   visible: (i) => ({
     opacity: 1,
     y: 0,
     scale: 1,
     transition: {
-      delay: 0.28 + i * 0.07,
-      duration: 0.45,
+      delay: 0.22 + i * 0.06,
+      duration: 0.4,
       type: "spring",
       stiffness: 260,
       damping: 20,
@@ -50,15 +108,15 @@ const iconVariants = {
 
 export default function HeroSection({ onNavClick, onDownloadCV }) {
   const heroRef = useRef(null);
-  const typedEl = useRef(null);
   const frameRef = useRef(null);
+  const typedRole = useTypewriter(HERO_ROLES);
 
   // Scroll-linked subtle vertical parallax on portrait
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, 40]);
+  const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, 36]);
 
   // Subtle 3D perspective tilt on mouse pointer move over portrait frame
   const mouseX = useMotionValue(0);
@@ -71,24 +129,6 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
     stiffness: 180,
     damping: 24,
   });
-
-  useEffect(() => {
-    const typed = new Typed(typedEl.current, {
-      strings: [
-        "Software Engineer",
-        "Full Stack Developer",
-        "Game Developer",
-        "MERN Stack Developer",
-      ],
-      typeSpeed: 65,
-      backSpeed: 40,
-      backDelay: 1300,
-      loop: true,
-      smartBackspace: true,
-    });
-
-    return () => typed.destroy();
-  }, []);
 
   const handleFrameMove = (e) => {
     if (e.pointerType !== "mouse") return;
@@ -110,11 +150,11 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
       id="home"
       className="relative min-h-[100svh] flex items-center pt-24 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 md:pb-24 px-4 sm:px-8 lg:px-16 overflow-hidden"
     >
-      {/* Preserved subtle hero image atmosphere beneath dark obsidian veil */}
+      {/* Preserved subtle hero image atmosphere (WebP) */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.06] pointer-events-none"
-        style={{ backgroundImage: "url('/image/image.jpg')" }}
+        style={{ backgroundImage: "url('/image/image.webp')" }}
       />
 
       {/* Architectural grid + soft obsidian radial mask */}
@@ -123,26 +163,18 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
         className="absolute inset-0 bg-grid-slate [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_40%,transparent_100%)] pointer-events-none"
       />
 
-      {/* Slowly drifting ambient aurora spotlights (lighter blur on mobile) */}
+      {/* Zero-blur radial-gradient aurora spotlights (GPU-friendly) */}
       <motion.div
         aria-hidden="true"
-        animate={{
-          x: [0, 28, -16, 0],
-          y: [0, -20, 14, 0],
-          scale: [1, 1.07, 0.96, 1],
-        }}
+        animate={{ x: [0, 28, -16, 0], y: [0, -20, 14, 0] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-24 left-1/4 h-64 w-64 sm:h-[460px] sm:w-[460px] rounded-full bg-cyan-500/15 blur-[90px] sm:blur-[130px] pointer-events-none"
+        className="absolute -top-28 left-1/6 h-[380px] w-[380px] sm:h-[620px] sm:w-[620px] rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.16)_0%,transparent_70%)] pointer-events-none"
       />
       <motion.div
         aria-hidden="true"
-        animate={{
-          x: [0, -26, 20, 0],
-          y: [0, 18, -22, 0],
-          scale: [1, 0.95, 1.07, 1],
-        }}
+        animate={{ x: [0, -24, 18, 0], y: [0, 18, -20, 0] }}
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-0 right-1/4 h-60 w-60 sm:h-[420px] sm:w-[420px] rounded-full bg-indigo-600/15 blur-[95px] sm:blur-[140px] pointer-events-none"
+        className="absolute -bottom-16 right-1/6 h-[340px] w-[340px] sm:h-[580px] sm:w-[580px] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.16)_0%,transparent_70%)] pointer-events-none"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 lg:gap-10 items-center">
@@ -156,7 +188,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
           {/* Status Greeting Pill */}
           <motion.div
             variants={heroItemVariants}
-            className="inline-flex items-center gap-2 sm:gap-2.5 rounded-full border border-cyan-400/25 bg-cyan-400/[0.08] px-3.5 sm:px-4 py-1.5 backdrop-blur-xl shadow-[0_0_25px_-5px_rgba(34,211,238,0.25)]"
+            className="inline-flex items-center gap-2 sm:gap-2.5 rounded-full border border-cyan-400/25 bg-cyan-400/[0.08] px-3.5 sm:px-4 py-1.5 backdrop-blur-md shadow-[0_0_25px_-5px_rgba(34,211,238,0.25)]"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
@@ -180,21 +212,19 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
             </span>
           </motion.h1>
 
-          {/* Typed.js Role Subtitle */}
+          {/* Zero-dependency Typewriter Role Subtitle */}
           <motion.div
             variants={heroItemVariants}
             className="flex items-center justify-center lg:justify-start"
           >
-            <h3 className="inline-flex items-center gap-2 sm:gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 sm:px-4 py-2 backdrop-blur-md text-[15px] sm:text-xl md:text-2xl font-medium text-slate-200 min-h-[2.75rem] sm:min-h-[3rem] max-w-full whitespace-nowrap overflow-hidden">
+            <h3 className="inline-flex items-center gap-2 sm:gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 sm:px-4 py-2 text-[15px] sm:text-xl md:text-2xl font-medium text-slate-200 min-h-[2.75rem] sm:min-h-[3rem] max-w-full whitespace-nowrap overflow-hidden">
               <span className="font-mono text-cyan-400 text-sm sm:text-lg shrink-0">
                 &gt;_
               </span>
               <span className="truncate">
                 I&apos;m a{" "}
-                <span
-                  ref={typedEl}
-                  className="text-cyan-300 font-semibold"
-                />
+                <span className="text-cyan-300 font-semibold">{typedRole}</span>
+                <span className="typed-cursor animate-pulse">|</span>
               </span>
             </h3>
           </motion.div>
@@ -216,7 +246,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
             variants={heroItemVariants}
             className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 max-w-2xl mx-auto lg:mx-0"
           >
-            <div className="flex items-center gap-3 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.05] px-3.5 py-2.5 backdrop-blur-md text-left">
+            <div className="flex items-center gap-3 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.05] px-3.5 py-2.5 text-left">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-cyan-400/15 border border-cyan-400/30 text-cyan-300">
                 <FaLaptopCode />
               </span>
@@ -230,7 +260,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-xl border border-indigo-400/25 bg-indigo-500/[0.07] px-3.5 py-2.5 backdrop-blur-md text-left">
+            <div className="flex items-center gap-3 rounded-xl border border-indigo-400/25 bg-indigo-500/[0.07] px-3.5 py-2.5 text-left">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-indigo-500/20 border border-indigo-400/35 text-indigo-300">
                 <FaGamepad />
               </span>
@@ -245,7 +275,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
             </div>
           </motion.div>
 
-          {/* Glass Social Dock (44x44px touch targets) */}
+          {/* Glass Social Dock */}
           <div className="flex items-center justify-center lg:justify-start gap-3 pt-1">
             {socials.map((item, i) => {
               const Icon = item.icon;
@@ -262,7 +292,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
                   custom={i}
                   whileHover={{ y: -5, scale: 1.1, rotate: -3 }}
                   whileTap={{ scale: 0.94 }}
-                  className="group relative grid h-11 w-11 place-items-center rounded-xl border border-white/[0.1] bg-white/[0.04] backdrop-blur-xl text-lg transition-all duration-300 hover:border-cyan-400/45 hover:bg-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
+                  className="group relative grid h-11 w-11 place-items-center rounded-xl border border-white/[0.1] bg-white/[0.04] text-lg transition-all duration-300 hover:border-cyan-400/45 hover:bg-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
                   style={{ color: item.color }}
                 >
                   <Icon className="transition-transform duration-300 group-hover:scale-110" />
@@ -271,7 +301,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
             })}
           </div>
 
-          {/* Primary & Secondary VIP CTA Buttons (Full-width thumb-friendly on mobile) */}
+          {/* Primary & Secondary VIP CTA Buttons */}
           <motion.div
             variants={heroItemVariants}
             className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1"
@@ -295,7 +325,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
               onClick={onDownloadCV}
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="group w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-7 py-3.5 text-sm sm:text-base font-semibold text-slate-100 backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:bg-white/[0.09] hover:border-cyan-400/45 transition-all"
+              className="group w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/[0.14] bg-white/[0.04] px-7 py-3.5 text-sm sm:text-base font-semibold text-slate-100 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:bg-white/[0.09] hover:border-cyan-400/45 transition-all"
             >
               <FaDownload className="text-cyan-300 text-sm transition-transform duration-300 group-hover:translate-y-0.5" />
               Download CV
@@ -308,7 +338,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
           style={{ y: portraitParallaxY }}
           initial={{ opacity: 0, scale: 0.92, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5 flex justify-center mt-2 lg:mt-0"
         >
           <motion.div
@@ -322,17 +352,15 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
               style={{ perspective: 1000 }}
               className="relative"
             >
-              {/* Breathing outer ambient halo */}
-              <motion.div
+              {/* Zero-blur radial outer halo */}
+              <div
                 aria-hidden="true"
-                animate={{ opacity: [0.5, 0.85, 0.5], scale: [0.98, 1.03, 0.98] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -inset-4 sm:-inset-6 rounded-[2.5rem] sm:rounded-[2.75rem] bg-gradient-to-tr from-cyan-500/25 via-sky-500/10 to-indigo-500/25 blur-2xl sm:blur-3xl pointer-events-none"
+                className="absolute -inset-10 rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.22)_0%,rgba(99,102,241,0.14)_45%,transparent_72%)] pointer-events-none"
               />
 
               <motion.div
                 style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-                className="relative w-[min(84vw,300px)] aspect-[4/4.4] sm:aspect-auto sm:w-80 sm:h-[360px] lg:w-[390px] lg:h-[430px] rounded-[1.75rem] sm:rounded-[2rem] p-2 sm:p-2.5 border border-white/[0.12] bg-white/[0.03] backdrop-blur-2xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.14)]"
+                className="relative w-[min(84vw,300px)] aspect-[4/4.4] sm:aspect-auto sm:w-80 sm:h-[360px] lg:w-[390px] lg:h-[430px] rounded-[1.75rem] sm:rounded-[2rem] p-2 sm:p-2.5 border border-white/[0.12] bg-[#0a0f1d]/85 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_0_rgba(255,255,255,0.14)]"
               >
                 {/* Architectural corner reticles */}
                 <span className="pointer-events-none absolute -top-1.5 -left-1.5 h-4 w-4 sm:h-5 sm:w-5 rounded-tl-xl border-t-2 border-l-2 border-cyan-400/70" />
@@ -342,7 +370,7 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
 
                 <div className="relative h-full w-full overflow-hidden rounded-[1.35rem] sm:rounded-[1.5rem] border border-white/[0.08] bg-[#070b15]">
                   <Image
-                    src="/Mubashar.jpg"
+                    src="/Mubashar.webp"
                     alt="Mubashar Ali - Software Engineer and Game Developer"
                     fill
                     sizes="(max-width: 640px) 84vw, (max-width: 1024px) 320px, 390px"
@@ -354,18 +382,14 @@ export default function HeroSection({ onNavClick, onDownloadCV }) {
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03050a]/90 via-transparent to-cyan-500/[0.05]" />
 
                   {/* Floating frosted identity bar */}
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3.5 sm:left-3.5 sm:right-3.5 rounded-xl border border-white/[0.14] bg-[#060a14]/85 px-3 sm:px-3.5 py-2 sm:py-2.5 backdrop-blur-xl shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3.5 sm:left-3.5 sm:right-3.5 rounded-xl border border-white/[0.14] bg-[#060a14]/88 px-3 sm:px-3.5 py-2 sm:py-2.5 backdrop-blur-md shadow-[0_12px_30px_rgba(0,0,0,0.6)]">
                     <div className="flex items-center justify-between gap-2 mb-1 sm:mb-1.5">
                       <p className="font-display text-xs sm:text-[15px] font-bold text-white leading-tight tracking-tight">
                         Mubashar Ali
                       </p>
-                      <motion.span
-                        animate={{ rotate: [0, 6, -6, 0] }}
-                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                        className="grid h-6 w-6 sm:h-7 sm:w-7 shrink-0 place-items-center rounded-lg bg-cyan-400/15 border border-cyan-400/30 font-mono text-[10px] sm:text-[11px] font-semibold text-cyan-300"
-                      >
+                      <span className="grid h-6 w-6 sm:h-7 sm:w-7 shrink-0 place-items-center rounded-lg bg-cyan-400/15 border border-cyan-400/30 font-mono text-[10px] sm:text-[11px] font-semibold text-cyan-300">
                         &lt;/&gt;
-                      </motion.span>
+                      </span>
                     </div>
                     <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
                       <span className="inline-flex items-center gap-1 sm:gap-1.5 rounded-md border border-cyan-400/30 bg-cyan-400/10 px-1.5 sm:px-2 py-0.5 font-mono text-[9.5px] sm:text-[11px] font-medium text-cyan-200">

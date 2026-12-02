@@ -57,11 +57,10 @@ export default function SkillsSection() {
       id="skills"
       className="relative px-4 sm:px-8 lg:px-16 py-16 sm:py-20 md:py-28 bg-[#050812]/80 border-t border-white/[0.06] overflow-hidden"
     >
-      <motion.div
+      {/* Lightweight radial ambient glow */}
+      <div
         aria-hidden="true"
-        animate={{ opacity: [0.5, 0.9, 0.5], x: [0, 30, 0] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute bottom-0 left-1/4 w-64 h-48 sm:w-[460px] sm:h-[320px] bg-indigo-600/[0.08] blur-[95px] sm:blur-[140px] rounded-full"
+        className="pointer-events-none absolute bottom-0 left-1/4 w-72 h-56 sm:w-[580px] sm:h-[380px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.1)_0%,transparent_70%)]"
       />
 
       <div className="relative max-w-7xl mx-auto">

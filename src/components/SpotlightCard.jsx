@@ -2,8 +2,8 @@
 import { useRef } from "react";
 
 /**
- * Glassmorphic container with a lightweight CSS-variable cursor spotlight.
- * Skips pointer coordinate calculations on touch/pen inputs for smooth mobile scrolling.
+ * Lightweight card container with a CSS-variable cursor spotlight for desktop hover.
+ * Uses translucent specular surface without costly per-card backdrop-blur GPU passes.
  */
 export default function SpotlightCard({
   children,
@@ -26,7 +26,7 @@ export default function SpotlightCard({
       ref={cardRef}
       onPointerMove={handlePointerMove}
       style={{ "--spotlight-color": glowColor }}
-      className={`group/spot relative overflow-hidden rounded-2xl border border-white/[0.08] glass-surface backdrop-blur-xl transition-colors duration-300 hover:border-cyan-400/35 ${className}`}
+      className={`group/spot relative overflow-hidden rounded-2xl border border-white/[0.08] glass-surface transition-colors duration-300 hover:border-cyan-400/35 ${className}`}
     >
       {/* Cursor-following radial light wash (desktop hover only) */}
       <div

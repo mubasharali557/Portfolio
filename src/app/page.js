@@ -1,14 +1,17 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
+import dynamic from "next/dynamic";
 import { MotionConfig } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
-import ServicesSection from "@/components/ServicesSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import SkillsSection from "@/components/SkillsSection";
-import ContactSection from "@/components/ContactSection";
 import ScrollProgressIndicator from "@/components/ScrollProgressIndicator";
+
+// Code-split below-the-fold sections while preserving full SSR HTML
+const AboutSection = dynamic(() => import("@/components/AboutSection"));
+const ServicesSection = dynamic(() => import("@/components/ServicesSection"));
+const ProjectsSection = dynamic(() => import("@/components/ProjectsSection"));
+const SkillsSection = dynamic(() => import("@/components/SkillsSection"));
+const ContactSection = dynamic(() => import("@/components/ContactSection"));
 
 const SECTION_IDS = ["home", "about", "services", "projects", "skills", "contact"];
 
@@ -17,46 +20,55 @@ export default function Home() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    let rafId = null;
+    // Off-main-thread IntersectionObserver for accurate active section tracking
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
 
-    const updateScrollState = () => {
-      const y = window.scrollY;
-      setScrolled(y > 20);
-
-      // Highlight the last section when near the bottom of the page
-      const atBottom =
-        window.innerHeight + y >= document.documentElement.scrollHeight - 40;
-      if (atBottom) {
-        setActiveSection("contact");
-        return;
-      }
-
-      const focusLine = window.innerHeight * 0.35;
-      let current = "home";
+    const observed = new Set();
+    const syncSections = () => {
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= focusLine && rect.bottom >= 80) {
-          current = id;
+        if (el && !observed.has(el)) {
+          observer.observe(el);
+          observed.add(el);
         }
       }
-      setActiveSection(current);
     };
 
-    const onScroll = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(() => {
-        updateScrollState();
-        rafId = null;
-      });
+    syncSections();
+    const mainEl = document.querySelector("main");
+    const mutationObserver = mainEl
+      ? new MutationObserver(syncSections)
+      : null;
+    if (mainEl && mutationObserver) {
+      mutationObserver.observe(mainEl, { childList: true });
+    }
+
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      if (
+        window.innerHeight + y >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        setActiveSection("contact");
+      }
     };
 
-    updateScrollState();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      mutationObserver?.disconnect();
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -79,12 +91,6 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative font-sans bg-[#03050a] text-slate-100">
-        {/* Subtle atmospheric noise film over desktop viewports */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden md:block fixed inset-0 z-[1] bg-noise-film opacity-60"
-        />
-
         <Navbar
           activeSection={activeSection}
           scrolled={scrolled}

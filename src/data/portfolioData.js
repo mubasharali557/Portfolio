@@ -84,61 +84,61 @@ export const services = [
 
 export const projects = [
   {
-    img: "/image/p10.jpg",
+    img: "/image/p10.webp",
     title: "Watch Website",
     desc: "Timepieces curated with intention — a full MERN stack store with admin panel, JWT auth, and payment system.",
     link: "https://watch-3.vercel.app/",
   },
   {
-    img: "/image/p9.jpg",
+    img: "/image/p9.webp",
     title: "AI Image Website",
     desc: "Full MERN stack AI-image store with admin panel, JWT auth, and payment system.",
     link: "https://my-st-iy2.vercel.app/",
   },
   {
-    img: "/image/p1.jpg",
+    img: "/image/p1.webp",
     title: "E-Commerce Website",
     desc: "Full MERN stack e-commerce store with admin panel, JWT auth, and payment system.",
     link: "https://stowave.com/",
   },
   {
-    img: "/image/p2.jpg",
+    img: "/image/p2.webp",
     title: "Shopping Website",
     desc: "An online kirana & lifestyle store with everyday essentials, groceries, and home care products.",
     link: "https://shopfrontend-beta.vercel.app/",
   },
   {
-    img: "/image/p3.jpg",
+    img: "/image/p3.webp",
     title: "Emaanmall Shopping Website",
     desc: "Full-stack blog platform with CRUD, image upload, and role-based authentication.",
     link: "https://emaanmall.com/",
   },
   {
-    img: "/image/p4.jpg",
+    img: "/image/p4.webp",
     title: "Medmate Website",
     desc: "Your online home for healthcare — full MERN stack store with admin panel, JWT auth, and payments.",
     link: "https://medmate.com.au/",
   },
   {
-    img: "/image/p5.jpg",
+    img: "/image/p5.webp",
     title: "HS Electric Store",
     desc: "Full MERN stack e-commerce store with admin panel, JWT auth, and payment system.",
     link: "https://hselectricstore.com/",
   },
   {
-    img: "/image/p6.jpg",
+    img: "/image/p6.webp",
     title: "J.Jamshad",
     desc: "Full MERN stack e-commerce store with admin panel, JWT auth, and payment system.",
     link: "https://j-jamshad-website.vercel.app/",
   },
   {
-    img: "/image/p7.png",
+    img: "/image/p7.webp",
     title: "Daymora Web Solutions",
     desc: "A professional web solutions company helping businesses build a strong online presence.",
     link: "https://daymora-web-solutions.vercel.app/",
   },
   {
-    img: "/image/p8.jpg",
+    img: "/image/p8.webp",
     title: "Institute of Career Development",
     desc: "Web solutions helping businesses build a strong online presence and achieve digital goals.",
     link: "https://manzoor-dun.vercel.app/",
@@ -147,19 +147,19 @@ export const projects = [
 
 export const games = [
   {
-    img: "/image/game-color-block.jpg",
+    img: "/image/game-color-block.webp",
     title: "Color Block",
     desc: "A campaign-driven color block matching puzzle game with stage progression, daily rewards, and arcade visuals.",
     link: "https://color-block-matching.vercel.app/",
   },
   {
-    img: "/image/game-nut-sort.jpg",
+    img: "/image/game-nut-sort.webp",
     title: "Nut Sort Puzzle",
     desc: "A vibrant 3D workshop nut-sorting puzzle game featuring progressive levels and engaging color-matching mechanics.",
     link: "https://nut-slotting-puzzle.vercel.app/",
   },
   {
-    img: "/image/game-color-sort.jpg",
+    img: "/image/game-color-sort.webp",
     title: "Color Sort Puzzle",
     desc: "An atmospheric water-sort puzzle game with colorful bottle sorting challenges, stage progression, and achievements.",
     link: "https://color-sort-puzzle-eight.vercel.app/",
@@ -177,4 +177,3 @@ export const skills = [
   { name: "MongoDB", icon: SiMongodb, color: "#47A248", level: 65 },
   { name: "GitHub", icon: FaGithub, color: "#F05032", level: 80 },
 ];
-
