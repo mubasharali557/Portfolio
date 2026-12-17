@@ -9,6 +9,7 @@ export default function SpotlightCard({
   children,
   className = "",
   glowColor = "rgba(34, 211, 238, 0.14)",
+  style,
 }) {
   const cardRef = useRef(null);
 
@@ -25,7 +26,7 @@ export default function SpotlightCard({
     <div
       ref={cardRef}
       onPointerMove={handlePointerMove}
-      style={{ "--spotlight-color": glowColor }}
+      style={{ "--spotlight-color": glowColor, ...style }}
       className={`group/spot relative overflow-hidden rounded-2xl border border-white/[0.08] glass-surface transition-colors duration-300 hover:border-cyan-400/35 ${className}`}
     >
       {/* Cursor-following radial light wash (desktop hover only) */}

@@ -3,9 +3,6 @@ import {
   FaLinkedin,
   FaWhatsapp,
   FaGithub,
-  FaGlobe,
-  FaPaintBrush,
-  FaCog,
   FaHtml5,
   FaCss3Alt,
   FaJs,
@@ -48,37 +45,6 @@ export const socials = [
     link: "https://github.com/mubasharali557",
     color: "#FFFFFF",
     label: "GitHub",
-  },
-];
-
-export const services = [
-  {
-    icon: FaGlobe,
-    title: "Full Stack Development",
-    desc: "Building responsive, fast, and scalable web applications tailored to your needs.",
-    accent: "from-cyan-400 to-blue-500",
-    glow: "rgba(34, 211, 238, 0.16)",
-  },
-  {
-    icon: FaPaintBrush,
-    title: "Frontend Development",
-    desc: "Crafting intuitive and user-friendly designs with modern tools and practices.",
-    accent: "from-amber-400 to-orange-500",
-    glow: "rgba(251, 191, 36, 0.16)",
-  },
-  {
-    icon: FaCog,
-    title: "Backend Development",
-    desc: "Creating robust, secure, and scalable server-side applications and APIs.",
-    accent: "from-slate-300 to-slate-500",
-    glow: "rgba(148, 163, 184, 0.16)",
-  },
-  {
-    icon: FaGithub,
-    title: "Version Control",
-    desc: "Managing repositories, version control, and collaborative development.",
-    accent: "from-indigo-400 to-fuchsia-500",
-    glow: "rgba(167, 139, 250, 0.16)",
   },
 ];
 
@@ -163,6 +129,18 @@ export const games = [
     title: "Color Sort Puzzle",
     desc: "An atmospheric water-sort puzzle game with colorful bottle sorting challenges, stage progression, and achievements.",
     link: "https://color-sort-puzzle-eight.vercel.app/",
+  },
+  {
+    img: "/image/game-spooky-treats.webp",
+    title: "Spooky Treats",
+    desc: "A Halloween-themed candy matching game with a haunted-castle world, level select, and glowing jack-o'-lantern visuals.",
+    link: "https://spooky-treats.vercel.app/",
+  },
+  {
+    img: "/image/game-sweet-quest.webp",
+    title: "Sweet Quest",
+    desc: "A jungle-temple match-3 adventure with gem-studded ancient ruins, level progression, and trophy achievements.",
+    link: "https://candy-crush-tan.vercel.app/",
   },
 ];
 
